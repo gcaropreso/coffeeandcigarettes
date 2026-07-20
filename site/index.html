@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/coffee-cigarettes-design-system-117198dc-ed4b-4ad7-859d-2c36eb584b54/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/coffee-cigarettes-design-system-117198dc-ed4b-4ad7-859d-2c36eb584b54/tokens/colors.css">
+<link rel="stylesheet" href="_ds/coffee-cigarettes-design-system-117198dc-ed4b-4ad7-859d-2c36eb584b54/tokens/typography.css">
+<link rel="stylesheet" href="_ds/coffee-cigarettes-design-system-117198dc-ed4b-4ad7-859d-2c36eb584b54/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/coffee-cigarettes-design-system-117198dc-ed4b-4ad7-859d-2c36eb584b54/tokens/base.css">
+<link rel="stylesheet" href="_ds/coffee-cigarettes-design-system-117198dc-ed4b-4ad7-859d-2c36eb584b54/styles.css">
+<script src="_ds/coffee-cigarettes-design-system-117198dc-ed4b-4ad7-859d-2c36eb584b54/_ds_bundle.js"></script>
+<style>
+  a { color: var(--accent); }
+  a:hover { opacity: .72; }
+  .cc-page { animation: ccFade .34s ease both; }
+  .cc-navlink { color: var(--cc-gray); text-decoration: none; transition: color .2s ease; }
+  .cc-navlink:hover { color: var(--cc-paper); opacity: 1; }
+  .cc-tl { transition: gap .2s ease, opacity .2s ease; }
+  .cc-tl:hover { gap: 18px !important; opacity: 1 !important; }
+  .cc-feature:hover { opacity: 1 !important; }
+  .cc-feature:hover .cc-feature-title { color: var(--accent); }
+  .cc-tl span[aria-hidden] { transition: transform .2s ease; }
+  .cc-tl:hover span[aria-hidden] { transform: translateX(4px); }
+  .cc-thumb { cursor: pointer; transition: opacity .25s ease; }
+  .cc-thumb:hover { opacity: .78; }
+  @keyframes ccFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .cc-page { animation: none; } }
+</style>
+</helmet>
+
+<div style="background: var(--cc-black); --accent: {{ accentColor }}; --rule-accent: {{ accentColor }};">
+
+<nav style="position: sticky; top: 0; z-index: 60; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: 18px var(--gutter); background: var(--cc-black); border-bottom: 1px solid var(--cc-black-line);">
+  <a href="#home" style="font-family: var(--font-body); font-style: italic; font-size: var(--type-body-sm); color: var(--cc-paper); text-decoration: none; white-space: nowrap;">coffee &amp; cigarettes</a>
+  <div style="display: flex; gap: clamp(16px, 2.4vw, 34px); flex-wrap: wrap; align-items: center; font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label-sm); font-size: var(--type-label-sm);">
+    <a class="cc-navlink" href="#home">Home</a>
+    <a class="cc-navlink" href="#projects">Projects</a>
+    <a class="cc-navlink" href="#workshops">Workshops</a>
+    <a class="cc-navlink" href="#gallery">Gallery</a>
+    <a class="cc-navlink" href="#about">About</a>
+    <a class="cc-navlink" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============================ HOME ============================ -->
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div class="cc-page">
+
+  <!-- HERO -->
+  <section style="position: relative; overflow: hidden; background: var(--cc-black); color: var(--cc-paper); min-height: 82vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-16) var(--gutter); text-align: center;">
+    <sc-if value="{{ showHeroStains }}" hint-placeholder-val="{{ true }}">
+      <img src="assets/textures/stain-03-light.svg" alt="" aria-hidden="true" style="position: absolute; top: -60px; right: -40px; width: 300px; opacity: .4; transform: rotate(-14deg); pointer-events: none;">
+      <img src="assets/textures/stain-05-light.svg" alt="" aria-hidden="true" style="position: absolute; bottom: 30px; left: -30px; width: 180px; opacity: .3; transform: rotate(20deg); pointer-events: none;">
+    </sc-if>
+    <img src="assets/logos/logo-negative-beige.svg" alt="coffee &amp; cigarettes" style="width: min(680px, 84%); position: relative; z-index: 1;">
+    <hr style="border: 0; height: 2px; width: 96px; background: var(--rule-accent); margin: var(--space-6) 0 var(--space-5);">
+    <p style="font-family: var(--font-body); font-style: italic; font-size: var(--type-lead); color: var(--cc-paper); max-width: 42ch; margin: 0; line-height: 1.35; position: relative; z-index: 1;">spontaneous theatre made with truth, will and sweat.</p>
+    <div style="margin-top: var(--space-8); position: relative; z-index: 1;">
+      <a class="cc-tl" href="#projects" style="display: inline-flex; align-items: center; gap: 10px; color: var(--cc-paper); text-decoration: none; font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label); font-size: var(--type-label); line-height: 1; padding-bottom: 6px; border-bottom: 2px solid var(--accent); width: fit-content; transition: gap .2s ease;"><span>Explore our work</span><span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+  <!-- OPENING STATEMENT (hero headline poem) -->
+  <section style="background: var(--cc-black); color: var(--cc-paper); padding: var(--space-20) var(--gutter);">
+    <div style="max-width: 26ch;">
+      <p style="font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: var(--track-display); line-height: 1.02; font-size: var(--type-h1); margin: 0;">Every rehearsal begins with two people trying to meet.</p>
+      <div style="display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-6); max-width: 34ch;">
+        <p style="font-family: var(--font-body); font-style: italic; font-size: var(--type-lead); color: var(--cc-gray); margin: 0; line-height: 1.4;">Sometimes they are in the same room.</p>
+        <p style="font-family: var(--font-body); font-style: italic; font-size: var(--type-lead); color: var(--cc-gray); margin: 0; line-height: 1.4;">Sometimes they are an ocean apart.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT (short) -->
+  <section style="background: var(--cc-paper); color: var(--cc-black); padding: var(--space-16) var(--gutter);">
+    <div style="display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: var(--space-8); max-width: var(--content-max);">
+      <span class="cc-label" as="h2" style="color: var(--cc-gray);">The Company</span>
+      <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+        <p style="font-family: var(--font-body); font-size: var(--type-lead); line-height: 1.4; margin: 0; max-width: 48ch;">coffee &amp; cigarettes is an international theatre company led by Maro Lesioti (Greece) and Gabriel Caropreso (Brazil).</p>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); line-height: var(--leading-body); margin: 0; max-width: 60ch;">We create spontaneous theatre through shared authorship, parallel rehearsals and a bi-continental creative process connecting Athens and São Paulo. Distance is not something we overcome. It is part of our dramaturgy.</p>
+        <p style="font-family: var(--font-body); font-style: italic; font-size: var(--type-body); line-height: var(--leading-body); margin: 0; max-width: 60ch; color: var(--cc-black);">We believe theatre begins when people truly meet.</p>
+        <div style="margin-top: var(--space-2);">
+          <a class="cc-tl" href="#about" style="display: inline-flex; align-items: center; gap: 10px; color: var(--cc-black); text-decoration: none; font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label); font-size: var(--type-label); line-height: 1; padding-bottom: 6px; border-bottom: 2px solid var(--accent); width: fit-content; transition: gap .2s ease;"><span>About the company</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECT -->
+  <section style="background: var(--cc-black); color: var(--cc-paper); padding-bottom: var(--space-16);">
+    <a href="#projects" class="cc-feature" style="position: relative; display: block; text-decoration: none;">
+      <div style="height: clamp(380px, 66vh, 760px); position: relative;">
+        <x-import component-from-global-scope="CoffeeCigarettesDesignSystem_117198.Figure" src="assets/photos/eagerly-waiting-burst.jpg" alt="Eagerly Waiting" hint-size="100%,100%" style="position: absolute; inset: 0;"></x-import>
+      </div>
+      <h2 class="cc-feature-title" style="position: absolute; left: var(--gutter); bottom: 0; transform: translateY(42%); font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: var(--track-display); line-height: 0.88; font-size: var(--type-overlap); color: var(--cc-paper); margin: 0; max-width: 14ch; transition: color .2s ease;">Eagerly<br>Waiting</h2>
+    </a>
+    <div style="display: grid; grid-template-columns: minmax(0,0.42fr) minmax(0,1fr); gap: var(--space-6); padding: 0 var(--gutter); margin-top: clamp(76px, 9vw, 156px); max-width: var(--content-max);">
+      <span class="cc-label" style="color: var(--accent);">Featured project · Athens ⇄ São Paulo</span>
+      <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+        <p style="font-family: var(--font-body); font-style: italic; font-size: var(--type-lead); color: var(--cc-paper); margin: 0; max-width: 46ch; line-height: 1.4;">A bi-continental experiment in spontaneous dramaturgy.</p>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); color: var(--cc-paper); margin: 0; max-width: 56ch; line-height: var(--leading-body);">A spontaneous theatre performance about the people we keep meeting, even when they are no longer there. Created between Athens and São Paulo, it unfolds differently every night while returning to the same questions of distance, memory and presence.</p>
+        <div style="margin-top: var(--space-2);">
+          <a class="cc-tl" href="#projects" style="display: inline-flex; align-items: center; gap: 10px; color: var(--cc-paper); text-decoration: none; font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label); font-size: var(--type-label); line-height: 1; padding-bottom: 6px; border-bottom: 2px solid var(--accent); width: fit-content; transition: gap .2s ease;"><span>Discover the project</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT -->
+  <section style="background: var(--cc-paper); color: var(--cc-black); padding: var(--space-16) var(--gutter);">
+    <div style="max-width: var(--content-max);">
+      <span class="cc-label" style="color: var(--cc-gray); margin-bottom: var(--space-6); display: block;">Next</span>
+      <div style="display: flex; flex-direction: column;">
+        <sc-for list="{{ dates }}" as="d" hint-placeholder-count="3">
+          <div style="display: grid; grid-template-columns: 140px minmax(0,1fr) minmax(0,1.2fr); gap: var(--space-4); align-items: baseline; padding: var(--space-3) 0; border-top: 1px solid var(--cc-paper-line);">
+            <span style="font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label-sm); font-size: var(--type-label); color: var(--cc-black);">{{ d.date }}</span>
+            <span style="font-family: var(--font-display); font-weight: 700; font-size: var(--type-h3); color: var(--cc-black);">{{ d.city }}</span>
+            <span style="font-family: var(--font-body); font-style: italic; color: var(--cc-gray); font-size: var(--type-body);">{{ d.fest }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top: var(--space-6);">
+        <a class="cc-tl" href="#about" style="display: inline-flex; align-items: center; gap: 10px; color: var(--cc-black); text-decoration: none; font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label); font-size: var(--type-label); line-height: 1; padding-bottom: 6px; border-bottom: 2px solid var(--accent); width: fit-content; transition: gap .2s ease;"><span>View full timeline</span><span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRIP STATEMENT -->
+  <section style="background: var(--cc-black); color: var(--cc-paper); padding: var(--space-16) var(--gutter);">
+    <div style="display: grid; grid-template-columns: minmax(0,0.5fr) minmax(0,1fr); gap: var(--space-8); max-width: var(--content-max); align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+        <span class="cc-label" style="color: var(--cc-gray);">Where we stand</span>
+        <img src="assets/partners/grip.png" alt="GRIP — Global Resistance of Improvisers for Palestine" style="width: min(300px, 80%); height: auto; background: var(--cc-paper); padding: var(--space-3);">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+        <p style="font-family: var(--font-body); font-size: var(--type-body); line-height: var(--leading-body); margin: 0; max-width: 58ch;">As improvisers, we have a responsibility to challenge injustice and not allow our stages to normalise oppression through silence. As the genocide in Palestine continues alongside settler-colonialism, apartheid, and military occupation, neutrality is not an option.</p>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); line-height: var(--leading-body); margin: 0; max-width: 58ch;">Our company has signed the GRIP statement, joining improv theatres, festivals, artists, professionals, and students around the world committed to these principles. We encourage you to do the same.</p>
+        <div style="margin-top: var(--space-2);">
+          <a class="cc-tl" href="https://improvisersforpalestine.org" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; color: var(--cc-paper); text-decoration: none; font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label); font-size: var(--type-label); line-height: 1; padding-bottom: 6px; border-bottom: 2px solid var(--accent); width: fit-content; transition: gap .2s ease;"><span>Read and sign at improvisersforpalestine.org</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</sc-if>
+
+<!-- ============================ PROJECTS ============================ -->
+<sc-if value="{{ isProjects }}">
+<div class="cc-page">
+
+  <section style="background: var(--cc-black); color: var(--cc-paper); padding: var(--space-16) var(--gutter) var(--space-12);">
+    <span class="cc-label" style="color: var(--cc-gray); display: block; margin-bottom: var(--space-5);">Projects</span>
+    <p style="font-family: var(--font-body); font-style: italic; font-size: var(--type-h2); line-height: 1.15; color: var(--cc-paper); margin: 0; max-width: 22ch;">Performances that create connection. Connections that can't be performed.</p>
+  </section>
+
+  <!-- PROJECT 01 -->
+  <section style="background: var(--cc-black); color: var(--cc-paper); padding-bottom: var(--space-16);">
+    <div style="position: relative;">
+      <div style="height: clamp(360px, 60vh, 680px); position: relative;">
+        <x-import component-from-global-scope="CoffeeCigarettesDesignSystem_117198.Figure" src="assets/photos/eagerly-waiting-embrace.jpg" alt="Eagerly Waiting" hint-size="100%,100%" style="position: absolute; inset: 0;"></x-import>
+      </div>
+    </div>
+    <div style="padding: 0 var(--gutter); max-width: var(--content-max);">
+      <div style="display: flex; align-items: baseline; gap: var(--space-3); margin-top: var(--space-8); flex-wrap: wrap;">
+        <span class="cc-label" style="color: var(--accent);">Project 01</span>
+        <h2 style="font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: var(--track-display); font-size: var(--type-h1); margin: 0; color: var(--cc-paper); line-height: 0.9;">Eagerly Waiting</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,0.7fr); gap: var(--space-10); margin-top: var(--space-6);">
+        <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+          <p style="font-family: var(--font-body); font-style: italic; font-size: var(--type-lead); color: var(--cc-paper); margin: 0; max-width: 46ch; line-height: 1.4;">A bi-continental experiment in spontaneous dramaturgy.</p>
+          <p style="font-family: var(--font-body); font-size: var(--type-body); color: var(--cc-paper); margin: 0; max-width: 60ch; line-height: var(--leading-body);">Eagerly Waiting is a spontaneous theatre performance about the people we keep meeting, even when they are no longer there.</p>
+          <p style="font-family: var(--font-body); font-size: var(--type-body); color: var(--cc-paper); margin: 0; max-width: 60ch; line-height: var(--leading-body);">Created between Athens and São Paulo through parallel rehearsals and shared authorship, the piece unfolds differently every night while returning to the same questions: how do we remain close across distance? What do we build while we wait? When does imagination become a place we can inhabit together?</p>
+          <p style="font-family: var(--font-body); font-size: var(--type-body); color: var(--cc-paper); margin: 0; max-width: 60ch; line-height: var(--leading-body);">Performed in Portuguese, Greek or English, <em>Eagerly Waiting</em> invites audiences into an intimate theatrical experience where memory, absence and presence are composed live, one performance at a time.</p>
+          <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-4);">
+            <a href="#" style="display: inline-flex; align-items: center; justify-content: center; padding: 15px 28px; font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label); font-size: var(--type-label); line-height: 1; text-decoration: none; background: var(--cc-paper); color: var(--cc-black); border: 2px solid var(--cc-paper);">Watch Trailer</a>
+            <a href="#" style="display: inline-flex; align-items: center; justify-content: center; padding: 15px 28px; font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label); font-size: var(--type-label); line-height: 1; text-decoration: none; background: transparent; color: var(--cc-paper); border: 2px solid var(--cc-paper);">Download Press Kit</a>
+            <a href="#contact" style="display: inline-flex; align-items: center; justify-content: center; padding: 15px 28px; font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label); font-size: var(--type-label); line-height: 1; text-decoration: none; background: transparent; color: var(--cc-paper); border: 2px solid var(--cc-paper);">Contact for Touring</a>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <span class="cc-label" style="color: var(--cc-gray); margin-bottom: var(--space-3);">Information</span>
+          <div style="display: flex; flex-direction: column;">
+            <div style="padding: var(--space-2) 0; border-top: 1px solid var(--cc-black-line); font-family: var(--font-body); font-size: var(--type-body-sm); color: var(--cc-paper);">Duration — 50–70 minutes</div>
+            <div style="padding: var(--space-2) 0; border-top: 1px solid var(--cc-black-line); font-family: var(--font-body); font-size: var(--type-body-sm); color: var(--cc-paper);">Languages — Portuguese, Greek or English</div>
+            <div style="padding: var(--space-2) 0; border-top: 1px solid var(--cc-black-line); font-family: var(--font-body); font-size: var(--type-body-sm); color: var(--cc-paper);">Touring versions available</div>
+            <div style="padding: var(--space-2) 0; border-top: 1px solid var(--cc-black-line); font-family: var(--font-body); font-size: var(--type-body-sm); color: var(--cc-paper);">Proscenium stage</div>
+            <div style="padding: var(--space-2) 0; border-top: 1px solid var(--cc-black-line); border-bottom: 1px solid var(--cc-black-line); font-family: var(--font-body); font-size: var(--type-body-sm); color: var(--cc-paper);">Technical rider upon request</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 02 -->
+  <section style="background: var(--cc-paper); color: var(--cc-black); padding: var(--space-16) var(--gutter);">
+    <div style="display: grid; grid-template-columns: minmax(0,0.7fr) minmax(0,1fr); gap: var(--space-10); max-width: var(--content-max); align-items: start;">
+      <div style="position: relative;">
+        <x-import component-from-global-scope="CoffeeCigarettesDesignSystem_117198.Figure" src="" alt="Book cover — Eagerly Waiting: An Improvised Play" ratio="3 / 4" caption="Future book cover — mockup" hint-size="100%,auto"></x-import>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+        <div style="display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap;">
+          <span class="cc-label" style="color: var(--cc-gray);">Project 02</span>
+          <span class="cc-label" style="color: var(--accent);">Expected · Second half of 2026</span>
+        </div>
+        <h2 style="font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: var(--track-display); font-size: var(--type-h2); margin: 0; color: var(--cc-black); line-height: 0.95;">Eagerly Waiting: An Improvised Play</h2>
+        <p style="font-family: var(--font-body); font-style: italic; font-size: var(--type-lead); color: var(--cc-black); margin: var(--space-2) 0 0; max-width: 46ch; line-height: 1.4;">Can an improvised play be published? We think it can.</p>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); color: var(--cc-black); margin: 0; max-width: 60ch; line-height: var(--leading-body);"><em>Eagerly Waiting: An Improvised Play</em> is our attempt to write a play that refuses to become fixed. Part documentation, part handbook and part artistic reflection, the book gathers the structures, exercises, rehearsal practices and conversations behind <em>Eagerly Waiting</em>, offering a detailed guide for artists interested in creating spontaneous dramaturgy.</p>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); color: var(--cc-black); margin: 0; max-width: 60ch; line-height: var(--leading-body);">If traditional theatre publishes scripts, this book asks a different question: what happens when the script is the process itself?</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: var(--space-4) var(--space-6); margin-top: var(--space-4); border-top: 1px solid var(--cc-paper-line); padding-top: var(--space-4);">
+          <div><div class="cc-label" style="color: var(--cc-gray); margin-bottom: 6px;">Authors</div><p style="font-family: var(--font-body); font-size: var(--type-body-sm); margin: 0;">Gabriel Caropreso &amp; Maro Lesioti</p></div>
+          <div><div class="cc-label" style="color: var(--cc-gray); margin-bottom: 6px;">Languages</div><p style="font-family: var(--font-body); font-size: var(--type-body-sm); margin: 0;">English · Portuguese · Greek</p></div>
+          <div><div class="cc-label" style="color: var(--cc-gray); margin-bottom: 6px;">Status</div><p style="font-family: var(--font-body); font-size: var(--type-body-sm); margin: 0;">In development</p></div>
+          <div><div class="cc-label" style="color: var(--cc-gray); margin-bottom: 6px;">Expected publication</div><p style="font-family: var(--font-body); font-size: var(--type-body-sm); margin: 0;">Second half of 2026</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</sc-if>
+
+<!-- ============================ WORKSHOPS ============================ -->
+<sc-if value="{{ isWorkshops }}">
+<div class="cc-page">
+
+  <section style="background: var(--cc-paper); color: var(--cc-black); padding: var(--space-16) var(--gutter) var(--space-10);">
+    <span class="cc-label" style="color: var(--cc-gray); display: block; margin-bottom: var(--space-5);">Workshops</span>
+    <p style="font-family: var(--font-body); font-style: italic; font-size: var(--type-h2); line-height: 1.15; color: var(--cc-black); margin: 0 0 var(--space-6); max-width: 24ch;">We teach the way we work: with truth and care.</p>
+    <div style="display: flex; flex-direction: column; gap: var(--space-2); max-width: 62ch;">
+      <p style="font-family: var(--font-body); font-size: var(--type-body); margin: 0; line-height: var(--leading-body);">coffee &amp; cigarettes offers workshops based on the creative processes developed through its bi-continental practice of spontaneous dramaturgy. Rather than teaching formulas, we create spaces where performers investigate presence, composition and collaboration through live creation.</p>
+      <p style="font-family: var(--font-body); font-size: var(--type-body); margin: 0; line-height: var(--leading-body);">Every workshop can be adapted to different experience levels, institutions and festival contexts.</p>
+    </div>
+  </section>
+
+  <section style="background: var(--cc-paper); color: var(--cc-black); padding: 0 var(--gutter) var(--space-12);">
+    <div style="max-width: var(--content-max); display: flex; flex-direction: column;">
+      <div style="display: grid; grid-template-columns: 80px minmax(0,1fr); gap: var(--space-4); padding: var(--space-6) 0; border-top: 2px solid var(--cc-black);">
+        <span style="font-family: var(--font-label); font-weight: 500; letter-spacing: var(--track-label-sm); font-size: var(--type-label); color: var(--cc-gray);">01</span>
+        <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <h3 style="font-family: var(--font-display); font-weight: 700; font-size: var(--type-h3); margin: 0; color: var(--cc-black);">Spontaneous Dramaturgy</h3>
+          <p style="font-family: var(--font-body); font-size: var(--type-body); margin: 0; max-width: 60ch; line-height: var(--leading-body);">Building long-form improvised performances through theatrical composition, image, rhythm and emotional architecture.</p>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 80px minmax(0,1fr); gap: var(--space-4); padding: var(--space-6) 0; border-top: 1px solid var(--cc-paper-line);">
+        <span style="font-family: var(--font-label); font-weight: 500; letter-spacing: var(--track-label-sm); font-size: var(--type-label); color: var(--cc-gray);">02</span>
+        <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <h3 style="font-family: var(--font-display); font-weight: 700; font-size: var(--type-h3); margin: 0; color: var(--cc-black);">Working Across Distance</h3>
+          <p style="font-family: var(--font-body); font-size: var(--type-body); margin: 0; max-width: 60ch; line-height: var(--leading-body);">A practical laboratory on creating theatre across cities, countries and time zones through shared authorship and parallel rehearsal processes.</p>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 80px minmax(0,1fr); gap: var(--space-4); padding: var(--space-6) 0; border-top: 1px solid var(--cc-paper-line); border-bottom: 1px solid var(--cc-paper-line);">
+        <span style="font-family: var(--font-label); font-weight: 500; letter-spacing: var(--track-label-sm); font-size: var(--type-label); color: var(--cc-gray);">03</span>
+        <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <h3 style="font-family: var(--font-display); font-weight: 700; font-size: var(--type-h3); margin: 0; color: var(--cc-black);">Eagerly Waiting</h3>
+          <p style="font-family: var(--font-body); font-size: var(--type-body); margin: 0; max-width: 60ch; line-height: var(--leading-body);">An intensive workshop exploring the techniques, structures and rehearsal practices developed during the creation of <em>Eagerly Waiting</em>. Participants experience the artistic principles behind the performance while learning practical tools for creating spontaneous dramaturgy.</p>
+        </div>
+      </div>
+      <div style="margin-top: var(--space-8);">
+        <a href="#contact" style="display: inline-flex; align-items: center; justify-content: center; padding: 20px 36px; font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label); font-size: var(--type-label); line-height: 1; text-decoration: none; background: var(--cc-black); color: var(--cc-paper); border: 2px solid var(--cc-black);">Bring a workshop to your festival &nbsp;&rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNER SCHOOLS -->
+  <section style="background: var(--cc-paper); color: var(--cc-black); padding: var(--space-12) var(--gutter) var(--space-16); border-top: 1px solid var(--cc-paper-line);">
+    <span class="cc-label" style="color: var(--cc-gray); display: block; margin-bottom: var(--space-6);">Partner schools</span>
+    <div style="display: flex; gap: var(--space-10); flex-wrap: wrap; align-items: center;">
+      <div style="display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start;">
+        <img src="assets/partners/improsp.png" alt="IMPRO.SP" style="height: 88px; width: auto;">
+        <span class="cc-label cc-label--sm" style="color: var(--cc-gray);">IMPRO.SP · São Paulo</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start;">
+        <img src="assets/partners/improsynthesis.png" alt="ImproSynthesis" style="height: 118px; width: auto;">
+        <span class="cc-label cc-label--sm" style="color: var(--cc-gray);">ImproSynthesis</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+</sc-if>
+
+<!-- ============================ GALLERY ============================ -->
+<sc-if value="{{ isGallery }}">
+<div class="cc-page">
+  <section style="background: var(--cc-black); color: var(--cc-paper); padding: var(--space-16) var(--gutter) var(--space-10);">
+    <span class="cc-label" style="color: var(--cc-gray); display: block; margin-bottom: var(--space-5);">Gallery</span>
+    <p style="font-family: var(--font-body); font-style: italic; font-size: var(--type-h2); line-height: 1.15; color: var(--cc-paper); margin: 0 0 var(--space-4); max-width: 20ch;">Memories of what disappeared.</p>
+    <p style="font-family: var(--font-body); font-size: var(--type-body); color: var(--cc-gray); margin: 0; max-width: 54ch; line-height: var(--leading-body);">A visual archive of rehearsals, performances, travels and the people we met along the way.</p>
+  </section>
+  <section style="background: var(--cc-black); padding: 0 var(--gutter) var(--space-16);">
+    <div style="max-width: var(--content-max); column-width: 300px; column-gap: var(--space-3);">
+      <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="12">
+        <div class="cc-thumb" onClick="{{ g.open }}" style="break-inside: avoid; margin-bottom: var(--space-3);">
+          <x-import component-from-global-scope="CoffeeCigarettesDesignSystem_117198.Figure" src="{{ g.src }}" alt="{{ g.alt }}" ratio="{{ g.ratio }}" hint-size="100%,auto"></x-import>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<!-- ============================ ABOUT ============================ -->
+<sc-if value="{{ isAbout }}">
+<div class="cc-page">
+
+  <section style="background: var(--cc-paper); color: var(--cc-black); padding: var(--space-16) var(--gutter) var(--space-8);">
+    <span class="cc-label" style="color: var(--cc-gray); display: block; margin-bottom: var(--space-6);">About the company</span>
+    <h1 style="font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: var(--track-display); font-size: var(--type-h1); margin: 0 0 var(--space-8); color: var(--cc-black); line-height: 0.92; max-width: 16ch;">We began with a rehearsal.</h1>
+    <div style="display: flex; gap: var(--space-4); flex-wrap: wrap;">
+      <button onClick="{{ scrollFounders }}" style="cursor: pointer; background: transparent; border: 0; padding: 0 0 4px; border-bottom: 2px solid var(--accent); font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label-sm); font-size: var(--type-label-sm); color: var(--cc-black);">Founders</button>
+      <button onClick="{{ scrollTimeline }}" style="cursor: pointer; background: transparent; border: 0; padding: 0 0 4px; border-bottom: 2px solid var(--accent); font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label-sm); font-size: var(--type-label-sm); color: var(--cc-black);">Timeline</button>
+      <button onClick="{{ scrollVoices }}" style="cursor: pointer; background: transparent; border: 0; padding: 0 0 4px; border-bottom: 2px solid var(--accent); font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label-sm); font-size: var(--type-label-sm); color: var(--cc-black);">Voices</button>
+    </div>
+  </section>
+
+  <section style="background: var(--cc-paper); color: var(--cc-black); padding: 0 var(--gutter) var(--space-12);">
+    <div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-8) var(--space-10); max-width: var(--content-max);">
+      <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+        <p style="font-family: var(--font-body); font-size: var(--type-lead); line-height: 1.4; margin: 0; max-width: 46ch;">coffee &amp; cigarettes is an international theatre company led by Maro Lesioti (Greece) and Gabriel Caropreso (Brazil), focused on bringing people together through spontaneous truth.</p>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); line-height: var(--leading-body); margin: 0; max-width: 58ch;">The company was born after the two met while performing <em>The Dark Age of Love</em> by B. Kissa at IRREVERENTE 2025 in Lisbon. What started as a shared stage soon became an artistic partnership that continued across the Atlantic.</p>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); line-height: var(--leading-body); margin: 0; max-width: 58ch;">In December 2025, coffee &amp; cigarettes premiered simultaneously in Athens and São Paulo. Since then, the work has travelled through Greece, Spain, Sweden, Norway and Portugal, while continuing to develop between the two cities that shaped it.</p>
+      </div>
+      <div style="position: relative; min-height: 320px;">
+        <x-import component-from-global-scope="CoffeeCigarettesDesignSystem_117198.Figure" src="" alt="Documentary photograph from rehearsals" ratio="4 / 5" caption="Rehearsal — documentary" hint-size="100%,auto"></x-import>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR PRACTICE -->
+  <section style="background: var(--cc-black); color: var(--cc-paper); padding: var(--space-16) var(--gutter);">
+    <div style="display: grid; grid-template-columns: minmax(0,0.42fr) minmax(0,1fr); gap: var(--space-8); max-width: var(--content-max);">
+      <span class="cc-label" style="color: var(--cc-gray);">Our practice</span>
+      <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+        <p style="font-family: var(--font-body); font-size: var(--type-body); line-height: var(--leading-body); margin: 0; max-width: 60ch; color: var(--cc-paper);">We develop spontaneous dramaturgy through parallel rehearsals, shared authorship and continuous dialogue between Athens and São Paulo.</p>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); line-height: var(--leading-body); margin: 0; max-width: 60ch; color: var(--cc-paper);">Working across continents is not a limitation but a creative practice. We build a shared repertoire by exchanging references, experiences and ways of seeing the world.</p>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); line-height: var(--leading-body); margin: 0; max-width: 60ch; color: var(--cc-paper);">Our work embraces contradiction with tenderness. It remains politically engaged without becoming didactic, finding poetry in the ordinary and trusting improvisation as a way of thinking together.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDERS -->
+  <section id="founders" style="background: var(--cc-paper); color: var(--cc-black); padding: var(--space-16) var(--gutter);">
+    <span class="cc-label" style="color: var(--cc-gray); display: block; margin-bottom: var(--space-8);">Founders</span>
+    <div style="display: grid; grid-template-columns: minmax(0,0.5fr) minmax(0,1fr); gap: var(--space-8); max-width: var(--content-max); align-items: start; margin-bottom: var(--space-12);">
+      <x-import component-from-global-scope="CoffeeCigarettesDesignSystem_117198.Figure" src="" alt="Gabriel Caropreso" ratio="4 / 5" caption="Gabriel Caropreso — São Paulo" hint-size="100%,auto"></x-import>
+      <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+        <h2 style="font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: var(--track-display); font-size: var(--type-h2); margin: 0; color: var(--cc-black); line-height: 0.95;">Gabriel Caropreso</h2>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); line-height: var(--leading-body); margin: 0; max-width: 58ch;">Gabriel Caropreso is a Brazilian theatre maker, clown, improviser and musician based in São Paulo. His work brings together devised theatre, improvisation, street performance and music, with a long-standing practice as a performer, director and educator in Brazil and internationally.</p>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,0.5fr); gap: var(--space-8); max-width: var(--content-max); align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: var(--space-3); order: 1;">
+        <h2 style="font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: var(--track-display); font-size: var(--type-h2); margin: 0; color: var(--cc-black); line-height: 0.95;">Maro Lesioti</h2>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); line-height: var(--leading-body); margin: 0; max-width: 58ch;">Maro Lesioti is a Greek theatre maker, performer, director and educator based in Athens. Her artistic practice moves between contemporary theatre and improvisation, creating original performances, directing international collaborations and teaching artists across Europe and beyond.</p>
+      </div>
+      <div style="order: 2;">
+        <x-import component-from-global-scope="CoffeeCigarettesDesignSystem_117198.Figure" src="" alt="Maro Lesioti" ratio="4 / 5" caption="Maro Lesioti — Athens" hint-size="100%,auto"></x-import>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="tl" style="background: var(--cc-paper); color: var(--cc-black); padding: var(--space-12) var(--gutter) var(--space-16); border-top: 1px solid var(--cc-paper-line);">
+    <span class="cc-label" style="color: var(--cc-gray); display: block; margin-bottom: var(--space-3);">Timeline</span>
+    <p style="font-family: var(--font-body); font-style: italic; font-size: var(--type-lead); color: var(--cc-black); margin: 0 0 var(--space-8); max-width: 34ch; line-height: 1.35;">Connections made. Connections yet to come.</p>
+    <div style="max-width: var(--content-max); display: flex; flex-direction: column;">
+      <div style="display: grid; grid-template-columns: 200px minmax(0,1fr); gap: var(--space-4); padding: var(--space-5) 0; border-top: 1px solid var(--cc-paper-line);">
+        <span style="font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label-sm); font-size: var(--type-label); color: var(--accent);">July 2025</span>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); margin: 0; max-width: 58ch; line-height: var(--leading-body);">Maro Lesioti and Gabriel Caropreso meet while performing <em>The Dark Age of Love</em> at IRREVERENTE Festival (Lisbon).</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 200px minmax(0,1fr); gap: var(--space-4); padding: var(--space-5) 0; border-top: 1px solid var(--cc-paper-line);">
+        <span style="font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label-sm); font-size: var(--type-label); color: var(--accent);">December 2025</span>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); margin: 0; max-width: 58ch; line-height: var(--leading-body);">Simultaneous world premiere of <em>Eagerly Waiting</em> in Athens and São Paulo.</p>
+      </div>
+      <div style="padding: var(--space-4) 0; border-top: 1px solid var(--cc-paper-line);">
+        <x-import component-from-global-scope="CoffeeCigarettesDesignSystem_117198.Figure" src="" alt="European tour — travel diary" ratio="16 / 9" caption="On the road — European tour" hint-size="100%,auto"></x-import>
+      </div>
+      <div style="display: grid; grid-template-columns: 200px minmax(0,1fr); gap: var(--space-4); padding: var(--space-5) 0; border-top: 1px solid var(--cc-paper-line);">
+        <span style="font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label-sm); font-size: var(--type-label); color: var(--accent);">March–April 2026</span>
+        <div><p style="font-family: var(--font-body); font-size: var(--type-body); margin: 0 0 var(--space-1); max-width: 58ch; line-height: var(--leading-body);">European Tour</p><p style="font-family: var(--font-body); font-style: italic; color: var(--cc-gray); font-size: var(--type-body-sm); margin: 0;">Thessaloniki · Barcelona · Oslo · Uppsala</p></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 200px minmax(0,1fr); gap: var(--space-4); padding: var(--space-5) 0; border-top: 1px solid var(--cc-paper-line);">
+        <span style="font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label-sm); font-size: var(--type-label); color: var(--accent);">July 2026</span>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); margin: 0; max-width: 58ch; line-height: var(--leading-body);">Irreverente Festival — Lisbon</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 200px minmax(0,1fr); gap: var(--space-4); padding: var(--space-5) 0; border-top: 1px solid var(--cc-paper-line);">
+        <span style="font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label-sm); font-size: var(--type-label); color: var(--accent);">September 2026</span>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); margin: 0; max-width: 58ch; line-height: var(--leading-body);">Belfast Improv Festival</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 200px minmax(0,1fr); gap: var(--space-4); padding: var(--space-5) 0; border-top: 1px solid var(--cc-paper-line);">
+        <span style="font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label-sm); font-size: var(--type-label); color: var(--accent);">October 2026</span>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); margin: 0; max-width: 58ch; line-height: var(--leading-body);">ImproFest Ireland — Dublin</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 200px minmax(0,1fr); gap: var(--space-4); padding: var(--space-5) 0; border-top: 1px solid var(--cc-paper-line); border-bottom: 1px solid var(--cc-paper-line);">
+        <span style="font-family: var(--font-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--track-label-sm); font-size: var(--type-label); color: var(--accent);">Second Half 2026</span>
+        <p style="font-family: var(--font-body); font-size: var(--type-body); margin: 0; max-width: 58ch; line-height: var(--leading-body);">Expected publication of <strong style="font-weight: 600;">Eagerly Waiting: An Improvised Play</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICES -->
+  <section id="voices" style="background: var(--cc-black); color: var(--cc-paper); padding: var(--space-16) var(--gutter);">
+    <span class="cc-label" style="color: var(--cc-gray); display: block; margin-bottom: var(--space-3);">Voices</span>
+    <p style="font-family: var(--font-body); font-style: italic; font-size: var(--type-lead); color: var(--cc-gray); margin: 0 0 var(--space-10); max-width: 34ch; line-height: 1.35;">What lingers after curtain call.</p>
+    <div style="max-width: var(--content-max); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8) var(--space-10);">
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: var(--space-3);">
+        <blockquote style="font-family: var(--font-body); font-style: italic; font-size: var(--type-lead); line-height: 1.4; color: var(--cc-paper); margin: 0;">“The improvisational performance by Maro and Gabriel was unique and special, an idea and a composition that was incomparably creative. And yet, the reflections and emotions that they awakened in me were so familiar, for me and I think for all young people.”</blockquote>
+        <figcaption class="cc-label cc-label--sm" style="color: var(--accent);">Christina · Thessaloniki</figcaption>
+      </figure>
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: var(--space-3);">
+        <blockquote style="font-family: var(--font-body); font-style: italic; font-size: var(--type-body); line-height: 1.5; color: var(--cc-paper); margin: 0;">“The show is accessible to non-improv audiences, who don't have to try to see where you are every time, because of the way scene painting is happening. Sometimes the virtual space reminded me of a mobile phone screen and sometimes a calendar. Great climax in the end! The story built naturally and the fusion came smoothly. Every little detail in the set or in what you wrote in the middle or said to your characters was a little exhibition. You were not afraid to exist. And I'm glad I was a witness.”</blockquote>
+        <figcaption class="cc-label cc-label--sm" style="color: var(--accent);">Alex · Thessaloniki</figcaption>
+      </figure>
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: var(--space-3);">
+        <blockquote style="font-family: var(--font-body); font-style: italic; font-size: var(--type-lead); line-height: 1.4; color: var(--cc-paper); margin: 0;">“I had an idea of what to expect, but I didn't expect tears rolling out.”</blockquote>
+        <figcaption class="cc-label cc-label--sm" style="color: var(--accent);">Fabio · Barcelona</figcaption>
+      </figure>
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: var(--space-3);">
+        <blockquote style="font-family: var(--font-body); font-style: italic; font-size: var(--type-lead); line-height: 1.4; color: var(--cc-paper); margin: 0;">“Watching Eagerly Waiting really proved to me how much improv theatre can offer us! It was really a spectacular show full of feeling and intensity.”</blockquote>
+        <figcaption class="cc-label cc-label--sm" style="color: var(--accent);">Stelios · Athens</figcaption>
+      </figure>
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: var(--space-3);">
+        <blockquote style="font-family: var(--font-body); font-style: italic; font-size: var(--type-lead); line-height: 1.4; color: var(--cc-paper); margin: 0;">“At times a soothing exercise in mood setting, at others a careful dramatic emotional exploration. I was vibin' with it.”</blockquote>
+        <figcaption class="cc-label cc-label--sm" style="color: var(--accent);">Flo · Amsterdam</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</div>
+</sc-if>
+
+<!-- ============================ CONTACT ============================ -->
+<sc-if value="{{ isContact }}">
+<div class="cc-page">
+  <section style="background: var(--cc-black); color: var(--cc-paper); padding: var(--space-16) var(--gutter);">
+    <span class="cc-label" style="color: var(--cc-gray); display: block; margin-bottom: var(--space-6);">Booking &amp; contact</span>
+    <h1 style="font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: var(--track-display); font-size: var(--type-h1); margin: 0 0 var(--space-6); color: var(--cc-paper); line-height: 0.92; max-width: 16ch;">Let's start a conversation.</h1>
+    <p style="font-family: var(--font-body); font-size: var(--type-lead); line-height: 1.4; margin: 0 0 var(--space-12); max-width: 52ch; color: var(--cc-paper);">Whether you're interested in presenting our work, hosting a workshop or simply starting a conversation, we'd love to hear from you.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-10); max-width: var(--content-max); border-top: 2px solid var(--rule-accent); padding-top: var(--space-8);">
+      <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+        <span class="cc-label" style="color: var(--cc-gray);">Europe, Africa, Asia &amp; North America</span>
+        <div style="font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: var(--track-display); line-height: 0.95; font-size: var(--type-h2); color: var(--cc-paper);">Maro Lesioti</div>
+        <p style="font-family: var(--font-body); font-style: italic; color: var(--cc-gray); margin: 0; font-size: var(--type-caption);">Athens, Greece</p>
+        <a href="tel:+306987070334" style="font-family: var(--font-body); font-size: var(--type-body); color: var(--cc-paper); text-decoration: none; border-bottom: 1px solid var(--accent); width: fit-content; padding-bottom: 2px; margin-top: var(--space-1);">+30 698 707 0334</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+        <span class="cc-label" style="color: var(--cc-gray);">South America</span>
+        <div style="font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: var(--track-display); line-height: 0.95; font-size: var(--type-h2); color: var(--cc-paper);">Gabriel Caropreso</div>
+        <p style="font-family: var(--font-body); font-style: italic; color: var(--cc-gray); margin: 0; font-size: var(--type-caption);">São Paulo, Brazil</p>
+        <a href="tel:+5511991149592" style="font-family: var(--font-body); font-size: var(--type-body); color: var(--cc-paper); text-decoration: none; border-bottom: 1px solid var(--accent); width: fit-content; padding-bottom: 2px; margin-top: var(--space-1);">+55 11 99114 9592</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+        <span class="cc-label" style="color: var(--cc-gray);">General</span>
+        <a href="mailto:eagerlywaiting.gb@gmail.com" style="font-family: var(--font-body); font-size: var(--type-body); color: var(--cc-paper); text-decoration: none; border-bottom: 1px solid var(--accent); width: fit-content; padding-bottom: 2px;">eagerlywaiting.gb@gmail.com</a>
+        <a href="https://instagram.com/coffeeandcigarettes.co" target="_blank" rel="noopener" style="font-family: var(--font-body); font-size: var(--type-body); color: var(--cc-paper); text-decoration: none; border-bottom: 1px solid var(--accent); width: fit-content; padding-bottom: 2px;">Instagram · @coffeeandcigarettes.co</a>
+      </div>
+    </div>
+
+    <p style="font-family: var(--font-body); font-style: italic; color: var(--cc-gray); margin: var(--space-12) 0 0; font-size: var(--type-body);">No contact form. Direct communication only.</p>
+  </section>
+</div>
+</sc-if>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer style="position: relative; background: var(--cc-black); color: var(--cc-paper); padding: var(--space-12) var(--gutter) var(--space-16);">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-6); max-width: var(--content-max);">
+    <div>
+      <div class="cc-label" style="color: var(--cc-gray); margin-bottom: var(--space-2);">Navigate</div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-1);">
+        <a href="#home" style="font-family: var(--font-body); color: var(--cc-paper); text-decoration: none; font-size: var(--type-body-sm);">Home</a>
+        <a href="#projects" style="font-family: var(--font-body); color: var(--cc-paper); text-decoration: none; font-size: var(--type-body-sm);">Projects</a>
+        <a href="#workshops" style="font-family: var(--font-body); color: var(--cc-paper); text-decoration: none; font-size: var(--type-body-sm);">Workshops</a>
+        <a href="#gallery" style="font-family: var(--font-body); color: var(--cc-paper); text-decoration: none; font-size: var(--type-body-sm);">Gallery</a>
+        <a href="#about" style="font-family: var(--font-body); color: var(--cc-paper); text-decoration: none; font-size: var(--type-body-sm);">About</a>
+        <a href="#contact" style="font-family: var(--font-body); color: var(--cc-paper); text-decoration: none; font-size: var(--type-body-sm);">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="cc-label" style="color: var(--cc-gray); margin-bottom: var(--space-2);">Two cities</div>
+      <p style="font-family: var(--font-body); font-style: italic; color: var(--cc-gray); font-size: var(--type-body-sm); margin: 0;">Athens · São Paulo<br>Touring internationally</p>
+    </div>
+    <div>
+      <div class="cc-label" style="color: var(--cc-gray); margin-bottom: var(--space-2);">Booking</div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-1);">
+        <a href="mailto:eagerlywaiting.gb@gmail.com" style="font-family: var(--font-body); color: var(--cc-paper); text-decoration: none; font-size: var(--type-body-sm); border-bottom: 1px solid var(--accent); width: fit-content; padding-bottom: 2px;">eagerlywaiting.gb@gmail.com</a>
+        <a href="https://instagram.com/coffeeandcigarettes.co" target="_blank" rel="noopener" style="font-family: var(--font-body); color: var(--cc-paper); text-decoration: none; font-size: var(--type-body-sm); border-bottom: 1px solid var(--accent); width: fit-content; padding-bottom: 2px;">@coffeeandcigarettes.co</a>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top: var(--space-12);">
+    <img src="assets/logos/logo-negative-beige.svg" alt="coffee &amp; cigarettes" style="width: min(340px, 68%); display: block;">
+  </div>
+</footer>
+
+<!-- ============================ LIGHTBOX ============================ -->
+<sc-if value="{{ lightbox }}">
+  <div onClick="{{ closeLightbox }}" style="position: fixed; inset: 0; z-index: 100; background: rgba(10,9,8,.94); display: flex; align-items: center; justify-content: center; padding: var(--gutter); cursor: zoom-out;">
+    <div style="max-width: min(1100px, 92vw); max-height: 88vh; display: flex; flex-direction: column; gap: var(--space-2);">
+      <div style="position: relative; max-height: 80vh;">
+        <x-import component-from-global-scope="CoffeeCigarettesDesignSystem_117198.Figure" src="{{ lightbox.src }}" alt="{{ lightbox.alt }}" ratio="3 / 2" hint-size="80vw,60vh"></x-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Fog blue&quot;, &quot;Vernacular ochre&quot;, &quot;Moss green&quot;], &quot;default&quot;: &quot;Fog blue&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Theme&quot; },
+  &quot;showHeroStains&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Home&quot; }
+}">
+class Component extends DCLogic {
+  state = { page: this._pageFromHash(), lightbox: null };
+
+  _pageFromHash() {
+    const pages = ['home', 'projects', 'workshops', 'gallery', 'about', 'contact'];
+    const h = (typeof location !== 'undefined' ? location.hash : '').replace('#', '').split('/')[0];
+    return pages.includes(h) ? h : 'home';
+  }
+
+  componentDidMount() {
+    this._onHash = () => { this.setState({ page: this._pageFromHash(), lightbox: null }); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', this._onHash);
+    this._onKey = (e) => { if (e.key === 'Escape') this.setState({ lightbox: null }); };
+    window.addEventListener('keydown', this._onKey);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('hashchange', this._onHash);
+    window.removeEventListener('keydown', this._onKey);
+  }
+
+  scrollToId(id) {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: 'smooth' });
+  }
+
+  renderVals() {
+    const p = this.state.page;
+    const open = (item) => () => this.setState({ lightbox: item });
+    const accents = { 'Fog blue': '#5C7A8C', 'Vernacular ochre': '#B8935A', 'Moss green': '#4A5E42' };
+    const accentColor = accents[this.props.accent] || '#5C7A8C';
+
+    const gallery = [
+      { src: 'assets/photos/eagerly-waiting-burst.jpg', alt: 'Eagerly Waiting — performance', caption: '' },
+      { src: 'assets/photos/gallery-01-airport.jpg', alt: 'Airport, in transit', caption: '' },
+      { src: 'assets/photos/eagerly-waiting-embrace.jpg', alt: 'Eagerly Waiting — embrace', caption: '' },
+      { src: 'assets/photos/gallery-02-cafe.jpg', alt: 'Café table', caption: '' },
+      { src: 'assets/photos/gallery-03-train.jpg', alt: 'Train window', caption: '' },
+      { src: 'assets/photos/eagerly-waiting-text.jpg', alt: 'Eagerly Waiting — handwriting on the cloth', caption: '' },
+      { src: 'assets/photos/gallery-04-meal.jpg', alt: 'Shared meal', caption: '' },
+      { src: 'assets/photos/gallery-05-landscape.jpg', alt: 'Landscape from the tour', caption: '' },
+      { src: 'assets/photos/eagerly-waiting-tree.jpg', alt: 'Eagerly Waiting — the drawn tree', caption: '' },
+      { src: 'assets/photos/gallery-06-friends.jpg', alt: 'Friends', caption: '' },
+      { src: 'assets/photos/gallery-07-dressing-room.jpg', alt: 'Dressing room', caption: '' },
+      { src: 'assets/photos/gallery-08-curtain-call.jpg', alt: 'Curtain call', caption: '' },
+    ].map((it, i) => {
+      const tall = i % 5 === 1 || i % 5 === 3;
+      return { ...it, ratio: tall ? '2 / 3' : '3 / 2', open: open(it) };
+    });
+
+    return {
+      accentColor,
+      showHeroStains: this.props.showHeroStains ?? true,
+      isHome: p === 'home',
+      isProjects: p === 'projects',
+      isWorkshops: p === 'workshops',
+      isGallery: p === 'gallery',
+      isAbout: p === 'about',
+      isContact: p === 'contact',
+      lightbox: this.state.lightbox,
+      closeLightbox: () => this.setState({ lightbox: null }),
+      scrollTimeline: () => this.scrollToId('tl'),
+      scrollVoices: () => this.scrollToId('voices'),
+      scrollFounders: () => this.scrollToId('founders'),
+      gallery,
+      dates: [
+        { date: '25 Jul 2026', city: 'Lisbon', fest: 'Irreverente Festival' },
+        { date: '28 Sep 2026', city: 'Belfast', fest: 'Belfast Improv Festival' },
+        { date: '03 Oct 2026', city: 'Dublin', fest: 'ImproFest Ireland' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
